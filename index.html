@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>圖片聲音播放器</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            color: #333;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            width: 100%;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            width: 100%;
+        }
+        
+        .image-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .image-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .image-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        
+        .image-card:hover img {
+            transform: scale(1.05);
+        }
+        
+        .audio-controls {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .speed-control {
+            display: flex;
+            align-items: center;
+            margin-top: 15px;
+            width: 100%;
+        }
+        
+        .speed-control label {
+            margin-right: 10px;
+            font-size: 0.9rem;
+            color: #555;
+        }
+        
+        .speed-control input {
+            flex-grow: 1;
+        }
+        
+        .instructions {
+            margin-top: 40px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 20px;
+            border-radius: 12px;
+            max-width: 600px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .instructions h2 {
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .instructions p {
+            line-height: 1.6;
+            color: #555;
+        }
+        
+        @media (max-width: 768px) {
+            .image-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>圖片聲音播放器</h1>
+        <p class="subtitle">點擊圖片聆聽對應的語音發音</p>
+    </div>
+    
+    <div class="image-grid">
+        <div class="image-card" data-word="蝴蝶">
+            <img src="https://i.pinimg.com/736x/75/f3/f9/75f3f92aceab6c72fbaa7529128fa066.jpg" alt="蝴蝶">
+            <div class="audio-controls">
+                <div class="speed-control">
+                    <label for="speed-butterfly">語速:</label>
+                    <input type="range" id="speed-butterfly" min="0.5" max="2" step="0.1" value="1">
+                </div>
+            </div>
+        </div>
+        
+        <div class="image-card" data-word="紙">
+            <img src="https://i.pinimg.com/736x/cb/7a/ec/cb7aec9b7f96358b871ee867a512fb4b.jpg" alt="紙">
+            <div class="audio-controls">
+                <div class="speed-control">
+                    <label for="speed-paper">語速:</label>
+                    <input type="range" id="speed-paper" min="0.5" max="2" step="0.1" value="1">
+                </div>
+            </div>
+        </div>
+        
+        <div class="image-card" data-word="海馬">
+            <img src="https://i.pinimg.com/1200x/d4/e6/2d/d4e62d59513f9bac8eff7d22e9c6885f.jpg" alt="海馬">
+            <div class="audio-controls">
+                <div class="speed-control">
+                    <label for="speed-seahorse">語速:</label>
+                    <input type="range" id="speed-seahorse" min="0.5" max="2" step="0.1" value="1">
+                </div>
+            </div>
+        </div>
+        
+        <div class="image-card" data-word="帆船">
+            <img src="https://i.pinimg.com/736x/78/54/31/785431b2c8204bbdbf31b7372c00aa1b.jpg" alt="帆船">
+            <div class="audio-controls">
+                <div class="speed-control">
+                    <label for="speed-sailboat">語速:</label>
+                    <input type="range" id="speed-sailboat" min="0.5" max="2" step="0.1" value="1">
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="instructions">
+        <h2>使用說明</h2>
+        <p>點擊任意圖片即可播放對應的語音發音。您可以使用每張圖片下方的滑桿調整語音播放速度。</p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 檢查瀏覽器是否支援語音合成
+            if (!('speechSynthesis' in window)) {
+                alert('抱歉，您的瀏覽器不支援語音合成功能。請使用 Chrome、Edge 或 Safari 瀏覽器。');
+                return;
+            }
+            
+            // 獲取所有圖片卡片
+            const imageCards = document.querySelectorAll('.image-card');
+            
+            // 為每個圖片卡片添加點擊事件
+            imageCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const word = this.getAttribute('data-word');
+                    const speedControl = this.querySelector('input[type="range"]');
+                    const speed = parseFloat(speedControl.value);
+                    
+                    speakWord(word, speed);
+                });
+            });
+            
+            // 語音合成函數
+            function speakWord(word, speed) {
+                // 停止任何正在播放的語音
+                window.speechSynthesis.cancel();
+                
+                // 創建新的語音合成對象
+                const utterance = new SpeechSynthesisUtterance(word);
+                
+                // 設置語音屬性
+                utterance.lang = 'zh-TW'; // 繁體中文
+                utterance.rate = speed; // 語速
+                
+                // 嘗試使用女性聲音
+                const voices = speechSynthesis.getVoices();
+                const femaleVoice = voices.find(voice => 
+                    voice.lang.includes('zh') && voice.name.toLowerCase().includes('female'));
+                
+                if (femaleVoice) {
+                    utterance.voice = femaleVoice;
+                }
+                
+                // 播放語音
+                window.speechSynthesis.speak(utterance);
+            }
+            
+            // 確保語音列表加載完成
+            if (speechSynthesis.onvoiceschanged !== undefined) {
+                speechSynthesis.onvoiceschanged = () => {
+                    // 語音列表更新後的處理
+                };
+            }
+        });
+    </script>
+</body>
+</html>
